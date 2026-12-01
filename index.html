@@ -287,7 +287,7 @@ const stageNums=need=>need.map(x=>x.slice(1)).join(' y ');
 
 // Con más de 1 desarrollador, orden en que se toman los tickets: el Dev 1 hace la etapa 3 y, en paralelo, el Dev 2 avanza
 // con las etapas 4, 5, 6, 7 y 8. Después siguen la etapa 9, el conector y la fase 2.
-const ORDER=['SCC-1630','SCC-1629','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1632','SCC-1633','SCC-1634','SCC-1645','SCC-1598','SCC-1639','SCC-1640','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
+const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1632','SCC-1633','SCC-1634','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
 // Con más de 1 desarrollador, las etapas que dependen de una etapa base (la 3) se desarrollan en paralelo con ella:
 // la dependencia no frena el inicio del ticket, pero el hito de la etapa sigue esperando que termine la etapa base.
 const BASE=new Set(T.filter(t=>STAGES.some(s=>s.base&&s.id===t.st)).map(t=>t.k));
