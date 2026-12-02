@@ -240,6 +240,8 @@ const T=[
  {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639']},
  {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[]},
  {k:'SCC-1598',c:'SF-19',n:'Completar los pasos del conector que usa el pedido (ticket A del documento)',sp:3,st:'e9',kind:'dev',deps:[]},
+ {k:'SCC-1650',c:'SF-24b',n:'Exportar al OMS solo productos de Cruz Verde, con totales y despacho ajustados (exportOrders-Chile)',sp:4,st:'cx',kind:'core',deps:[]},
+ {k:'SCC-1663',c:'SF-32',n:'Excluir los productos de sellers del Free Shipping y de las promociones de envío de Cruz Verde',sp:3,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1586',c:'SF-22',n:'Correo de confirmación y feed de pedidos a Marketing Cloud compatibles con 22.7',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1618',c:'PT-10',n:'Configuración de masterCatalog_Chile_MKP por categoría',sp:2,st:'f2',kind:'maybe',nat:'conf',deps:[]},
@@ -251,6 +253,8 @@ const T=[
 ];
 // Qué hace cada ticket (sección «Detalle por etapa» del documento de etapas, Confluence ECOMS)
 const DESC={
+ 'SCC-1650':'Hoy el job exportOrders-Chile manda al OMS el pedido completo. Con el ticket, el XML lleva solo los productos y el despacho de Cruz Verde, con sus totales; los pedidos solo de sellers no se exportan. El pedido en SFCC no cambia.',
+ 'SCC-1663':'Hoy los productos de sellers suman para el despacho gratis y las promociones de envío de Cruz Verde. Con el ticket, esos beneficios se calculan solo con los productos de Cruz Verde y el envío de cada seller se cobra completo. Pendiente de confirmar por FEMSA (LO-02).',
  'SCC-1641':'Hoy la ficha solo muestra los datos de Cruz Verde. Con el ticket, la ficha también trae los productos de los sellers con su precio y sus formas de envío. Los datos de Cruz Verde no cambian.',
  'SCC-1642':'Hoy los resultados no indican si un producto lo venden sellers. Con el ticket, cada resultado indica cuántos sellers lo venden, y aparecen los productos que solo venden sellers.',
  'SCC-1629':'Con el conector instalado, la lista de métodos de envío del carrito fallaba. Con el ticket responde igual que antes del conector.',
@@ -294,7 +298,7 @@ const stageNums=need=>need.map(x=>x.slice(1)).join(' y ');
 
 // Con más de 1 desarrollador, orden en que se toman los tickets: Gerson (Dev 1) hace la etapa 3 y, en paralelo, Jhonatan (Dev 2) avanza
 // con las etapas 4, 5, 6, 7 y 8. Después siguen la etapa 9, el conector y la fase 2.
-const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1632','SCC-1633','SCC-1634','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
+const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1632','SCC-1633','SCC-1634','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
 // Con más de 1 desarrollador, las etapas que dependen de una etapa base (la 3) se desarrollan en paralelo con ella:
 // la dependencia no frena el inicio del ticket, pero el hito de la etapa sigue esperando que termine la etapa base.
 const BASE=new Set(T.filter(t=>STAGES.some(s=>s.base&&s.id===t.st)).map(t=>t.k));
