@@ -81,6 +81,8 @@ p{margin:0;max-width:72ch}
 .who{font-size:12px;font-weight:600;color:var(--surface)!important;border-radius:10px;padding:1px 8px}
 .who.d1{background:var(--d1)} .who.d2{background:var(--d2)}
 .bar.cond{background:var(--cond-soft);color:var(--cond);border:1.5px dashed var(--cond)}
+.wait{position:absolute;top:13px;height:26px;box-sizing:border-box;border:1.5px dashed var(--muted);border-left:none;border-radius:0 5px 5px 0;background:repeating-linear-gradient(135deg,var(--grid) 0 4px,transparent 4px 8px);display:flex;align-items:center;padding:0 7px;font-size:11.5px;font-weight:600;color:var(--muted);white-space:nowrap;overflow:hidden;cursor:pointer}
+.wait:hover,.wait:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 .bar[data-tip]{cursor:pointer} .g-label[data-tip]{cursor:help} .g-label[data-tip]:hover .n{text-decoration:underline dotted}
 .tip .desc{display:block;margin:4px 0 6px}
 .bar[data-tip]:hover,.bar[data-tip]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
@@ -120,13 +122,13 @@ footer{font-size:12.5px;color:var(--muted)}
   <header>
     <div class="eyebrow">Marketplace Mirakl · Cruz Verde Chile</div>
     <h1>Plan de entrega por etapas al equipo headless</h1>
-    <p class="lead">Los hooks del conector se entregan en nueve etapas, en el orden en que un cliente compra: ficha, búsqueda, carrito, envío y pedido. Cada etapa termina en un <b>hito de entrega</b>: se entrega cuando están terminados y probados sus tickets y los de las etapas que necesita. Después vienen los tickets del conector que no pertenecen a ninguna etapa (SF-20, SF-22) y la fase 2.</p>
+    <p class="lead">Los hooks del conector se entregan en nueve etapas, en el orden en que un cliente compra: ficha, búsqueda, carrito, envío y pedido. Cada etapa termina en un <b>hito de liberación para pruebas</b>: el equipo headless puede probarla cuando están terminados y probados sus tickets y los de las etapas que necesita. Por eso una etapa puede tener el desarrollo terminado y aún esperar su liberación: las etapas 4 a 8 se desarrollan en paralelo con la 3, pero se liberan cuando la 3 cierra, porque hay que volver a probar SCC-1630 con la etapa 3 completa. Después vienen los tickets del conector que no pertenecen a ninguna etapa (SF-20, SF-22) y la fase 2.</p>
   </header>
 
   <section class="kpis" aria-label="Resumen">
     <div class="kpi main"><b id="k-dias">–</b><span>días hábiles de desarrollo</span></div>
-    <div class="kpi ms-kpi"><b id="k-ms1">–</b><span>hito: término de etapa 1 · ficha de producto</span></div>
-    <div class="kpi ms-kpi"><b id="k-ms">–</b><span>hito: término de etapa 9 · pedido (última etapa)</span></div>
+    <div class="kpi ms-kpi"><b id="k-ms1">–</b><span>liberación para pruebas: etapa 1 · ficha de producto</span></div>
+    <div class="kpi ms-kpi"><b id="k-ms">–</b><span>liberación para pruebas: etapa 9 · pedido (última etapa)</span></div>
     <div class="kpi"><b id="k-fin">–</b><span>fecha estimada de término</span></div>
     <div class="kpi"><b id="k-horas">–</b><span>horas de trabajo</span></div>
     <div class="kpi"><b id="k-sp">–</b><span>story points en el plan</span></div>
@@ -146,7 +148,8 @@ footer{font-size:12.5px;color:var(--muted)}
       <span id="lg-d2"><i style="background:var(--d2)"></i>Jhonatan (Dev 2)</span>
       <span><i style="background:var(--muted);background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.45) 0 3px,transparent 3px 6px)"></i>Rayado: puede terminar en desarrollo</span>
       <span><i style="background:var(--cond-soft);border:1.5px dashed var(--cond)"></i>Condicional, por estimar</span>
-      <span><i style="background:var(--navy);width:10px;height:10px;transform:rotate(45deg)"></i>Hito: término de etapa</span>
+      <span><i style="background:var(--navy);width:10px;height:10px;transform:rotate(45deg)"></i>Hito: liberación para pruebas (headless)</span>
+      <span><i style="border:1.5px dashed var(--muted);background:repeating-linear-gradient(135deg,var(--grid) 0 3px,transparent 3px 6px)"></i>Desarrollo terminado, espera la liberación</span>
       <span><i style="background:repeating-linear-gradient(135deg,var(--holi) 0 2px,transparent 2px 4px);border:1px solid var(--holi)"></i>Feriado (no se trabaja)</span>
     </div>
   </section>
@@ -192,10 +195,11 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Los tiempos son de desarrollo. No incluyen esperas de terceros (Kognivera, FEMSA, conector) ni la regresión de FEMSA.</li>
         <li>No incluye correcciones posteriores a la regresión en la versión 22.7. Se estiman cuando FEMSA entregue sus resultados.</li>
         <li>SF-14c (SCC-1616) y SF-43 (SCC-1621) quedaron fuera del filtro, pero PT-10, SF-06 y SF-36a dependen de ellos. Se asume que estarán listos cuando empiece la fase 2.</li>
-        <li>Un hito se cumple cuando terminan los tickets de su etapa y los de las etapas que necesita: las etapas 4, 5 y 8 necesitan la 3; las etapas 6, 7 y 9 necesitan la 3 y la 5.</li>
+        <li>Un hito es la liberación de la etapa para que el equipo headless la pruebe. Se cumple cuando terminan los tickets de su etapa y los de las etapas que necesita: las etapas 4, 5 y 8 necesitan la 3; las etapas 6, 7 y 9 necesitan la 3 y la 5.</li>
+        <li>Las etapas 4 a 8 se pueden desarrollar en paralelo con la 3, pero no se liberan para pruebas hasta que la 3 termine, porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa. En la carta Gantt, ese tiempo se ve como un tramo rayado entre el fin del desarrollo y el hito.</li>
         <li>Cada etapa la hace un solo desarrollador, porque sus tickets dependen entre sí: los 5 tickets de la etapa 3 y los 4 de la etapa 9 no se reparten entre dos personas.</li>
         <li>Gerson ya terminó las etapas 1 y 2. El 1 de diciembre Gerson empieza la etapa 3 y se suma Jhonatan.</li>
-        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson hace la etapa 3 y, en paralelo, Jhonatan avanza con las etapas 4, 5, 6, 7 y 8 hasta que Gerson se libera. Esas etapas se desarrollan mientras la 3 está en curso, pero su hito se entrega recién cuando termina la etapa 3. Después sigue la etapa 9, que toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
+        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson hace la etapa 3 y, en paralelo, Jhonatan avanza con las etapas 4, 5, 6, 7 y 8 hasta que Gerson se libera. Esas etapas se desarrollan mientras la 3 está en curso, pero se liberan para pruebas recién cuando termina la etapa 3. Después sigue la etapa 9, que toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), SCC-1641 (etapa 1) y SCC-1642 (etapa 2).</li>
       </ul>
@@ -378,6 +382,12 @@ function render(){
     const needTxt=stg.need&&stg.need.length?` · necesita la${stg.need.length>1?'s':''} etapa${stg.need.length>1?'s':''} ${stageNums(stg.need)}`:'';
     const own=stg.plain?undefined:s.owner[stg.id]!==undefined?s.owner[stg.id]+1:(ts.find(t=>t.by)||{}).by;
     const ownTxt=own?`<span class="who d${own}">${stageDone(stg.id)?'La hizo':'La hace'} ${DEVN[own-1]}</span>`:'';
+    // espera: la etapa termina su desarrollo antes de su hito porque falta alguna etapa que necesita
+    const devEnd=tw.length?Math.max(...tw.map(t=>s.end[t.k])):0;
+    const waitTo=!stg.plain&&tw.length&&s.ms[stg.id]>devEnd?s.ms[stg.id]:0;
+    const drivers=waitTo?stg.need.filter(id=>T.filter(t=>t.st===id).some(t=>s.end[t.k]===waitTo)):[];
+    const waitShort=drivers.length?`etapa${drivers.length>1?'s':''} ${stageNums(drivers)}`:'liberación';
+    const waitWhy=drivers.length?`Se libera cuando cierra la${drivers.length>1?'s':''} etapa${drivers.length>1?'s':''} ${stageNums(drivers)}${drivers.includes('e3')?', porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa':''}.`:'';
     h+=`<div class="g-stage${own?' d'+own:''}"><strong>${title}</strong>${ownTxt}<span>${spS} SP · ${spS*4} h${range}${needTxt}${mix}</span>${stg.ep?`<span class="mono">${stg.ep}</span>`:''}</div>`;
     for(const t of ts){
       const nat=t.nat?`<span class="tag nat-${t.nat}">${NAT[t.nat]}</span>`:'';
@@ -395,17 +405,24 @@ function render(){
       const dA=dayAt(st),dB=dayOf(en);
       h+=`<div class="g-label" tabindex="0" data-tip="${ltip}">${head}<span class="meta">${t.sp} SP · ${t.sp*4} h · ${fmt(dA)}${+dA!==+dB?' – '+fmt(dB):''}</span></div>`;
       const tip=`<b>${t.k} · ${t.n}</b>${dsc||'<br>'}Empieza: ${longDay(dA)}, ${startTxt(st)}<br>Termina: <b>${longDay(dB)}, ${endTxt(en)}</b><br>${t.sp} SP · ${t.sp*4} h${' · '+DEVN[t.dev-1]}${gaps.filter(g=>g.u>st&&g.u<en).map(g=>'<br>No se trabaja el feriado '+g.txt).join('')}`;
-      h+=`<div class="g-track">${gridlines(span,days)}<div class="bar ${t.kind} d${t.dev}" tabindex="0" data-tip="${tip.replace(/"/g,'&quot;')}" style="left:${pct(st)}%;width:${pct(t.sp*HSP)}%">${t.sp*4} h</div></div>`;
+      let wait='';
+      if(!stg.plain&&waitTo>en){
+        const dW=dayOf(waitTo);
+        const wTip=`<b>${t.k} · desarrollo terminado, espera la liberación</b><br>Termina el desarrollo: ${longDay(dB)}<br>Se libera para pruebas: <b>${longDay(dW)}</b><br>${waitWhy}`;
+        wait=`<div class="wait" tabindex="0" data-tip="${wTip.replace(/"/g,'&quot;')}" style="left:${pct(en)}%;width:${pct(waitTo-en)}%">espera ${waitShort}</div>`;
+      }
+      h+=`<div class="g-track">${gridlines(span,days)}<div class="bar ${t.kind} d${t.dev}" tabindex="0" data-tip="${tip.replace(/"/g,'&quot;')}" style="left:${pct(st)}%;width:${pct(t.sp*HSP)}%">${t.sp*4} h</div>${wait}</div>`;
     }
     if(!stg.plain&&stageDone(stg.id)){
-      h+=`<div class="g-label ms-label"><span class="k">HITO · entrega al equipo headless</span><span class="n">Término de etapa ${stg.n} · ${stg.name}</span><span class="meta">Terminada antes del inicio del plan</span></div>`;
-      h+=`<div class="g-track ms-track">${gridlines(span,days)}<span class="ms-txt" style="left:8px">Etapa ${stg.n} terminada</span></div>`;
+      h+=`<div class="g-label ms-label"><span class="k">HITO · liberación para pruebas (headless)</span><span class="n">Liberación de etapa ${stg.n} · ${stg.name}</span><span class="meta">Liberada antes del inicio del plan</span></div>`;
+      h+=`<div class="g-track ms-track">${gridlines(span,days)}<span class="ms-txt" style="left:8px">Etapa ${stg.n} liberada para pruebas</span></div>`;
     }else if(!stg.plain){
       const u=s.ms[stg.id],d=dayOf(u);
-      const msName=`Término de etapa ${stg.n} · ${stg.name}`;
-      const msTip=`<b>Hito · ${msName}</b><br>Se entrega al equipo headless: ${stg.what.charAt(0).toLowerCase()+stg.what.slice(1)}.<br>Endpoints: ${stg.ep}<br>Fecha: <b>${longDay(d)}, ${endTxt(u)}</b>${stg.need.length?'<br>Incluye terminadas las etapas '+stageNums(stg.need):''}`;
+      const msName=`Liberación de etapa ${stg.n} · ${stg.name}`;
+      const waitTxt=waitTo?`<br>Desarrollo terminado: ${longDay(dayOf(devEnd))}. ${waitWhy}`:'';
+      const msTip=`<b>Hito · ${msName}</b><br>El equipo headless puede probar: ${stg.what.charAt(0).toLowerCase()+stg.what.slice(1)}.<br>Endpoints: ${stg.ep}<br>Fecha de liberación: <b>${longDay(d)}, ${endTxt(u)}</b>${stg.need.length?'<br>Incluye terminadas las etapas '+stageNums(stg.need):''}${waitTxt}`;
       const right=pct(u)>60;
-      h+=`<div class="g-label ms-label"><span class="k">HITO · entrega al equipo headless</span><span class="n" title="${msName}">${msName}</span><span class="meta">${longDay(d)}</span></div>`;
+      h+=`<div class="g-label ms-label"><span class="k">HITO · liberación para pruebas (headless)</span><span class="n" title="${msName}">${msName}</span><span class="meta">${waitTo?`Liberación ${fmt(d)} · desarrollo terminado ${fmt(dayOf(devEnd))} · espera ${waitShort}`:longDay(d)}</span></div>`;
       h+=`<div class="g-track ms-track">${gridlines(span,days)}<div class="ms-line" style="left:${pct(u)}%"></div><div class="ms" tabindex="0" data-tip="${msTip.replace(/"/g,'&quot;')}" style="left:${pct(u)}%"></div><span class="ms-txt" style="${right?`right:calc(${100-pct(u)}% + 16px)`:`left:calc(${pct(u)}% + 16px)`}">${msName} · ${fmt(d)}</span></div>`;
     }
   }
