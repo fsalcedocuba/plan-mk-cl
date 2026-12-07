@@ -85,6 +85,7 @@ p{margin:0;max-width:72ch}
 .wait:hover,.wait:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 .done-mark{position:absolute;top:13px;width:26px;height:26px;transform:translateX(-100%);border-radius:5px 0 0 5px;background:var(--d2);color:var(--surface);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;cursor:pointer}
 .tag.listo{background:var(--maybe-soft);color:var(--maybe)}
+.tag.prog{background:var(--dev-soft);color:var(--dev);border:1px solid var(--dev)}
 .bar[data-tip]{cursor:pointer} .g-label[data-tip]{cursor:help} .g-label[data-tip]:hover .n{text-decoration:underline dotted}
 .tip .desc{display:block;margin:4px 0 6px}
 .bar[data-tip]:hover,.bar[data-tip]:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
@@ -200,10 +201,10 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Un hito es la liberación de la etapa para que el equipo headless la pruebe. Se cumple cuando terminan los tickets de su etapa y los de las etapas que necesita: las etapas 4, 5 y 8 necesitan la 3; las etapas 6, 7 y 9 necesitan la 3 y la 5.</li>
         <li>Las etapas 4 a 8 se pueden desarrollar en paralelo con la 3, pero no se liberan para pruebas hasta que la 3 termine, porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa. En la carta Gantt, ese tiempo se ve como un tramo rayado entre el fin del desarrollo y el hito.</li>
         <li>Cada etapa la hace un solo desarrollador, porque sus tickets dependen entre sí: los 5 tickets de la etapa 3 y los 4 de la etapa 9 no se reparten entre dos personas.</li>
-        <li>Gerson ya terminó las etapas 1, 2 y 3 (la 3, el 4 de diciembre). Jhonatan terminó la etapa 4 el 3 de diciembre y sigue con las etapas 5, 6 y 7. El 7 de diciembre Gerson empieza la etapa 8.</li>
-        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson hizo la etapa 3 mientras Jhonatan avanzaba con la 4. Desde el 7 de diciembre Gerson hace la etapa 8 y Jhonatan sigue con las etapas 5, 6 y 7. Después sigue la etapa 9, que toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
+        <li>Las etapas 1 a 6 están terminadas: Gerson hizo las etapas 1, 2 y 3, y Jhonatan las etapas 4, 5 y 6. Al 7 de diciembre, Jhonatan está con la etapa 7 y Gerson con la etapa 9.</li>
+        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Jhonatan hace la etapa 7 y Gerson la etapa 9. La etapa 8 la toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
-        <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), SCC-1641 (etapa 1) y SCC-1642 (etapa 2).</li>
+        <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas) y los tickets de las etapas 1 a 6.</li>
       </ul>
     </div>
   </section>
@@ -233,20 +234,20 @@ const STAGES=[
 const T=[
  {k:'SCC-1641',c:'SF-07m',n:'La ficha de producto incluye los productos de los sellers',sp:1,st:'e1',kind:'dev',deps:[],done:true,by:1},
  {k:'SCC-1642',c:'SF-07n',n:'Los resultados de búsqueda incluyen datos de los sellers',sp:1,st:'e2',kind:'dev',deps:[],done:true,by:1},
- {k:'SCC-1629',c:'SF-07a',n:'Listar los métodos de envío sin errores',sp:1,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
- {k:'SCC-1630',c:'SF-07b',n:'El precio del producto de seller se respeta en todo el carrito',sp:3,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
- {k:'SCC-1631',c:'SF-07c',n:'Agregar un producto de seller al carrito',sp:1,st:'e3',kind:'dev',deps:['SCC-1630'],listo:'2026-12-04',by:1},
- {k:'SCC-1636',c:'SF-07h',n:'Ver el carrito con los datos de los sellers',sp:1,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
- {k:'SCC-1637',c:'SF-07i',n:'Calcular bien el costo de envío',sp:2,st:'e3',kind:'dev',deps:['SCC-1629','SCC-1630'],listo:'2026-12-04',by:1},
- {k:'SCC-1635',c:'SF-07g',n:'Cambiar la cantidad de un producto de seller',sp:1,st:'e4',kind:'dev',deps:['SCC-1630','SCC-1631'],listo:'2026-12-03',by:2},
- {k:'SCC-1638',c:'SF-07j',n:'Elegir el método de envío y cotizar a los sellers',sp:1,st:'e5',kind:'dev',deps:['SCC-1630','SCC-1631'],by:2},
- {k:'SCC-1632',c:'SF-07d',n:'Quitar un producto del carrito',sp:1,st:'e6',kind:'dev',deps:['SCC-1630','SCC-1631','SCC-1638'],by:2},
+ {k:'SCC-1629',c:'SF-07a',n:'Listar los métodos de envío sin errores',sp:1,st:'e3',kind:'dev',deps:[],done:true,by:1},
+ {k:'SCC-1630',c:'SF-07b',n:'El precio del producto de seller se respeta en todo el carrito',sp:3,st:'e3',kind:'dev',deps:[],done:true,by:1},
+ {k:'SCC-1631',c:'SF-07c',n:'Agregar un producto de seller al carrito',sp:1,st:'e3',kind:'dev',deps:['SCC-1630'],done:true,by:1},
+ {k:'SCC-1636',c:'SF-07h',n:'Ver el carrito con los datos de los sellers',sp:1,st:'e3',kind:'dev',deps:[],done:true,by:1},
+ {k:'SCC-1637',c:'SF-07i',n:'Calcular bien el costo de envío',sp:2,st:'e3',kind:'dev',deps:['SCC-1629','SCC-1630'],done:true,by:1},
+ {k:'SCC-1635',c:'SF-07g',n:'Cambiar la cantidad de un producto de seller',sp:1,st:'e4',kind:'dev',deps:['SCC-1630','SCC-1631'],done:true,by:2},
+ {k:'SCC-1638',c:'SF-07j',n:'Elegir el método de envío y cotizar a los sellers',sp:1,st:'e5',kind:'dev',deps:['SCC-1630','SCC-1631'],done:true,by:2},
+ {k:'SCC-1632',c:'SF-07d',n:'Quitar un producto del carrito',sp:1,st:'e6',kind:'dev',deps:['SCC-1630','SCC-1631','SCC-1638'],done:true,by:2},
  {k:'SCC-1633',c:'SF-07e',n:'Cargar la dirección de envío',sp:1,st:'e7',kind:'dev',deps:['SCC-1638'],by:2},
- {k:'SCC-1634',c:'SF-07f',n:'Actualizar los precios del carrito',sp:2,st:'e8',kind:'dev',deps:['SCC-1630','SCC-1631'],by:1},
- {k:'SCC-1639',c:'SF-07k',n:'Validar el pedido antes de crearlo',sp:2,st:'e9',kind:'dev',deps:['SCC-1638']},
- {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639']},
- {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[]},
- {k:'SCC-1598',c:'SF-19',n:'Completar los pasos del conector que usa el pedido (ticket A del documento)',sp:3,st:'e9',kind:'dev',deps:[]},
+ {k:'SCC-1634',c:'SF-07f',n:'Actualizar los precios del carrito',sp:2,st:'e8',kind:'dev',deps:['SCC-1630','SCC-1631']},
+ {k:'SCC-1639',c:'SF-07k',n:'Validar el pedido antes de crearlo',sp:2,st:'e9',kind:'dev',deps:['SCC-1638'],by:1},
+ {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639'],by:1},
+ {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[],by:1},
+ {k:'SCC-1598',c:'SF-19',n:'Completar los pasos del conector que usa el pedido (ticket A del documento)',sp:3,st:'e9',kind:'dev',deps:[],by:1},
  {k:'SCC-1650',c:'SF-24b',n:'Exportar al OMS solo productos de Cruz Verde, con totales y despacho ajustados (exportOrders-Chile)',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1663',c:'SF-32',n:'Excluir los productos de sellers del Free Shipping y de las promociones de envío de Cruz Verde',sp:3,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[]},
@@ -279,9 +280,10 @@ const DESC={
  'SCC-1645':'Los productos de sellers se gravan con la lógica del conector y se guardan sus datos de impuestos, incluidos los del envío, para enviarlos con el pedido a Mirakl. Con la política actual de Chile (precios con impuesto incluido) los montos no cambian. Los productos de Cruz Verde siguen igual.',
  'SCC-1598':'El módulo de pasos del pedido de Chile no incluye seis pasos del conector, entre ellos el del correo de confirmación de un pedido con productos de sellers. Con el ticket, esos pasos se agregan al cartucho de Chile y se define si hace falta el correo especial de pedidos con productos de sellers. No tiene endpoint propio.'
 };
-const DEVN=['Gerson','Jhonatan']; // nombre de cada desarrollador (Dev 1, Dev 2)
+const DEVN=['Gerson','Jhonatan'];
+const INPROG=new Set(['e7','e9']); // etapas en proceso // nombre de cada desarrollador (Dev 1, Dev 2)
 const NAT={dev:'Desarrollo',conf:'Configuración',def:'Definición'};
-const DONE=['SCC-1584 SF-01','SCC-1587 SF-03','SCC-1592 PT-03a','SCC-1597 SF-07','SCC-1643 base del cartucho app_chile_marketplace','SCC-1641 SF-07m (etapa 1)','SCC-1642 SF-07n (etapa 2)'];
+const DONE=['SCC-1584 SF-01','SCC-1587 SF-03','SCC-1592 PT-03a','SCC-1597 SF-07','SCC-1643 base del cartucho app_chile_marketplace','SCC-1641 SF-07m (etapa 1)','SCC-1642 SF-07n (etapa 2)','SCC-1629 SF-07a, SCC-1630 SF-07b, SCC-1631 SF-07c, SCC-1636 SF-07h y SCC-1637 SF-07i (etapa 3)','SCC-1635 SF-07g (etapa 4)','SCC-1638 SF-07j (etapa 5)','SCC-1632 SF-07d (etapa 6)'];
 const HOLI=new Set(['2026-12-08','2026-12-09','2026-12-25','2027-01-01','2027-05-01','2027-05-21']);
 const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
@@ -303,9 +305,9 @@ const startTxt=u=>u%HPD?`tras ${u%HPD} h del día en el ticket anterior`:'al com
 const endTxt=u=>u%HPD?`con ${u%HPD} de ${HPD} h efectivas del día`:'al final del día';
 const stageNums=need=>need.map(x=>x.slice(1)).join(' y ');
 
-// Con más de 1 desarrollador, orden en que se toman los tickets: Gerson (Dev 1) terminó la etapa 3 y desde el 7 dic hace la etapa 8;
-// Jhonatan (Dev 2) sigue con las etapas 5, 6 y 7. Después siguen la etapa 9, el conector y la fase 2.
-const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1634','SCC-1632','SCC-1633','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
+// Con más de 1 desarrollador, orden en que se toman los tickets: las etapas 1 a 6 están terminadas.
+// Jhonatan (Dev 2) hace la etapa 7 y Gerson (Dev 1) la etapa 9. La etapa 8 la toma el primero que queda libre; después siguen el conector y la fase 2.
+const ORDER=['SCC-1633','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1634','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
 // Con más de 1 desarrollador, las etapas que dependen de una etapa base (la 3) se desarrollan en paralelo con ella:
 // la dependencia no frena el inicio del ticket, pero el hito de la etapa sigue esperando que termine la etapa base.
 const BASE=new Set(T.filter(t=>STAGES.some(s=>s.base&&s.id===t.st)).map(t=>t.k));
@@ -395,7 +397,8 @@ function render(){
     const drivers=waitTo?stg.need.filter(id=>T.filter(t=>t.st===id).some(t=>s.end[t.k]===waitTo)):[];
     const waitShort=drivers.length?`etapa${drivers.length>1?'s':''} ${stageNums(drivers)}`:'liberación';
     const waitWhy=drivers.length?`Se libera cuando cierra la${drivers.length>1?'s':''} etapa${drivers.length>1?'s':''} ${stageNums(drivers)}${drivers.includes('e3')?', porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa':''}.`:'';
-    h+=`<div class="g-stage${own?' d'+own:''}"><strong>${title}</strong>${ownTxt}<span>${!stg.plain&&!stageDone(stg.id)&&stageBuilt(stg.id)?`Desarrollo terminado · se libera el ${fmt(dayOf(s.ms[stg.id]))}`:`${spS} SP · ${spS*4} h${range}`}${needTxt}${mix}</span>${stg.ep?`<span class="mono">${stg.ep}</span>`:''}</div>`;
+    const progTxt=INPROG.has(stg.id)?'<span class="tag prog" style="margin:0">En proceso</span>':stageDone(stg.id)?'<span class="tag done" style="margin:0">Terminada</span>':'';
+    h+=`<div class="g-stage${own?' d'+own:''}"><strong>${title}</strong>${ownTxt}${progTxt}<span>${!stg.plain&&!stageDone(stg.id)&&stageBuilt(stg.id)?`Desarrollo terminado · se libera el ${fmt(dayOf(s.ms[stg.id]))}`:`${spS} SP · ${spS*4} h${range}`}${needTxt}${mix}</span>${stg.ep?`<span class="mono">${stg.ep}</span>`:''}</div>`;
     for(const t of ts){
       const nat=t.nat?`<span class="tag nat-${t.nat}">${NAT[t.nat]}</span>`:'';
       const tag=nat+(t.done?'<span class="tag done">terminado</span>':t.listo?'<span class="tag listo">desarrollo terminado · por liberar</span>':t.cond?'<span class="tag cond">por estimar</span>':t.kind==='maybe'?'<span class="tag maybe">puede pasar a desarrollo</span>':'');
