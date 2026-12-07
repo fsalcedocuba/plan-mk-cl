@@ -52,12 +52,12 @@ p{margin:0;max-width:72ch}
 .callout b{color:var(--maybe)}
 .legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
 .legend i{display:inline-block;width:14px;height:10px;border-radius:2px;vertical-align:middle;margin-right:6px}
-.gantt-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:min(78vh,900px);overscroll-behavior:contain}
+.gantt-box{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:auto;max-height:calc(100vh - 24px);overscroll-behavior:contain;--gw:min(1640px,calc(100vw - 32px));width:var(--gw);justify-self:start;margin-left:calc((100% - var(--gw)) / 2)}
 .gantt-box:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
 .g-label{position:sticky;left:0;z-index:1;background:var(--surface)}
 .g-head.g-label{z-index:3}
 .g-stage strong,.g-stage span{position:sticky;left:12px}
-.gantt{min-width:900px;display:grid;grid-template-columns:330px 1fr}
+.gantt{min-width:1100px;display:grid;grid-template-columns:360px 1fr}
 .g-head{position:sticky;top:0;background:var(--surface);z-index:2;border-bottom:1px solid var(--line)}
 .g-label{padding:7px 12px;border-bottom:1px solid var(--grid);display:grid;gap:1px;min-width:0}
 .g-label .k{font-family:var(--font-mono);font-size:12px;color:var(--muted)}
