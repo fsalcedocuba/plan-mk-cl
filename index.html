@@ -140,9 +140,9 @@ footer{font-size:12.5px;color:var(--muted)}
 
   <section class="controls" aria-label="Supuestos del cálculo">
     <form autocomplete="off" style="display:contents" onsubmit="return false">
-    <label for="start">Inicio del plan<input type="date" id="start" value="2026-12-01"></label>
+    <label for="start">Inicio del plan<input type="date" id="start" value="2026-12-07"></label>
     <label for="devs">Desarrolladores en paralelo<select id="devs"><option value="1">1 desarrollador (Gerson)</option><option value="2" selected>2 desarrolladores (Gerson y Jhonatan)</option></select></label>
-    <label for="start2" id="lbl-start2">Se suma Jhonatan<input type="date" id="start2" value="2026-12-01"></label>
+    <label for="start2" id="lbl-start2">Se suma Jhonatan<input type="date" id="start2" value="2026-12-07"></label>
     </form>
     <div class="rule">1 SP = 4 horas · jornada de 8 horas = 7 horas efectivas de desarrollo + 1 hora de reuniones y validaciones</div>
     <div class="legend">
@@ -200,8 +200,8 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Un hito es la liberación de la etapa para que el equipo headless la pruebe. Se cumple cuando terminan los tickets de su etapa y los de las etapas que necesita: las etapas 4, 5 y 8 necesitan la 3; las etapas 6, 7 y 9 necesitan la 3 y la 5.</li>
         <li>Las etapas 4 a 8 se pueden desarrollar en paralelo con la 3, pero no se liberan para pruebas hasta que la 3 termine, porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa. En la carta Gantt, ese tiempo se ve como un tramo rayado entre el fin del desarrollo y el hito.</li>
         <li>Cada etapa la hace un solo desarrollador, porque sus tickets dependen entre sí: los 5 tickets de la etapa 3 y los 4 de la etapa 9 no se reparten entre dos personas.</li>
-        <li>Gerson ya terminó las etapas 1 y 2. El 1 de diciembre Gerson empieza la etapa 3 y se suma Jhonatan.</li>
-        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson hace la etapa 3 y, en paralelo, Jhonatan avanza con las etapas 4, 5, 6, 7 y 8 hasta que Gerson se libera. Esas etapas se desarrollan mientras la 3 está en curso, pero se liberan para pruebas recién cuando termina la etapa 3. Después sigue la etapa 9, que toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
+        <li>Gerson ya terminó las etapas 1, 2 y 3 (la 3, el 4 de diciembre). Jhonatan terminó la etapa 4 el 3 de diciembre y sigue con la 5. El 7 de diciembre Gerson empieza la etapa 8.</li>
+        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson hizo la etapa 3 mientras Jhonatan avanzaba con la 4. Desde el 7 de diciembre Gerson hace la etapa 8 y Jhonatan la 5; las etapas 6 y 7 las toma el primero que quede libre. Después sigue la etapa 9, que toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), SCC-1641 (etapa 1) y SCC-1642 (etapa 2).</li>
       </ul>
@@ -233,16 +233,16 @@ const STAGES=[
 const T=[
  {k:'SCC-1641',c:'SF-07m',n:'La ficha de producto incluye los productos de los sellers',sp:1,st:'e1',kind:'dev',deps:[],done:true,by:1},
  {k:'SCC-1642',c:'SF-07n',n:'Los resultados de búsqueda incluyen datos de los sellers',sp:1,st:'e2',kind:'dev',deps:[],done:true,by:1},
- {k:'SCC-1629',c:'SF-07a',n:'Listar los métodos de envío sin errores',sp:1,st:'e3',kind:'dev',deps:[]},
- {k:'SCC-1630',c:'SF-07b',n:'El precio del producto de seller se respeta en todo el carrito',sp:3,st:'e3',kind:'dev',deps:[]},
- {k:'SCC-1631',c:'SF-07c',n:'Agregar un producto de seller al carrito',sp:1,st:'e3',kind:'dev',deps:['SCC-1630']},
- {k:'SCC-1636',c:'SF-07h',n:'Ver el carrito con los datos de los sellers',sp:1,st:'e3',kind:'dev',deps:[]},
- {k:'SCC-1637',c:'SF-07i',n:'Calcular bien el costo de envío',sp:2,st:'e3',kind:'dev',deps:['SCC-1629','SCC-1630']},
+ {k:'SCC-1629',c:'SF-07a',n:'Listar los métodos de envío sin errores',sp:1,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
+ {k:'SCC-1630',c:'SF-07b',n:'El precio del producto de seller se respeta en todo el carrito',sp:3,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
+ {k:'SCC-1631',c:'SF-07c',n:'Agregar un producto de seller al carrito',sp:1,st:'e3',kind:'dev',deps:['SCC-1630'],listo:'2026-12-04',by:1},
+ {k:'SCC-1636',c:'SF-07h',n:'Ver el carrito con los datos de los sellers',sp:1,st:'e3',kind:'dev',deps:[],listo:'2026-12-04',by:1},
+ {k:'SCC-1637',c:'SF-07i',n:'Calcular bien el costo de envío',sp:2,st:'e3',kind:'dev',deps:['SCC-1629','SCC-1630'],listo:'2026-12-04',by:1},
  {k:'SCC-1635',c:'SF-07g',n:'Cambiar la cantidad de un producto de seller',sp:1,st:'e4',kind:'dev',deps:['SCC-1630','SCC-1631'],listo:'2026-12-03',by:2},
- {k:'SCC-1638',c:'SF-07j',n:'Elegir el método de envío y cotizar a los sellers',sp:1,st:'e5',kind:'dev',deps:['SCC-1630','SCC-1631']},
+ {k:'SCC-1638',c:'SF-07j',n:'Elegir el método de envío y cotizar a los sellers',sp:1,st:'e5',kind:'dev',deps:['SCC-1630','SCC-1631'],by:2},
  {k:'SCC-1632',c:'SF-07d',n:'Quitar un producto del carrito',sp:1,st:'e6',kind:'dev',deps:['SCC-1630','SCC-1631','SCC-1638']},
  {k:'SCC-1633',c:'SF-07e',n:'Cargar la dirección de envío',sp:1,st:'e7',kind:'dev',deps:['SCC-1638']},
- {k:'SCC-1634',c:'SF-07f',n:'Actualizar los precios del carrito',sp:2,st:'e8',kind:'dev',deps:['SCC-1630','SCC-1631']},
+ {k:'SCC-1634',c:'SF-07f',n:'Actualizar los precios del carrito',sp:2,st:'e8',kind:'dev',deps:['SCC-1630','SCC-1631'],by:1},
  {k:'SCC-1639',c:'SF-07k',n:'Validar el pedido antes de crearlo',sp:2,st:'e9',kind:'dev',deps:['SCC-1638']},
  {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639']},
  {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[]},
@@ -303,9 +303,9 @@ const startTxt=u=>u%HPD?`tras ${u%HPD} h del día en el ticket anterior`:'al com
 const endTxt=u=>u%HPD?`con ${u%HPD} de ${HPD} h efectivas del día`:'al final del día';
 const stageNums=need=>need.map(x=>x.slice(1)).join(' y ');
 
-// Con más de 1 desarrollador, orden en que se toman los tickets: Gerson (Dev 1) hace la etapa 3 y, en paralelo, Jhonatan (Dev 2) avanza
-// con las etapas 4, 5, 6, 7 y 8. Después siguen la etapa 9, el conector y la fase 2.
-const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1632','SCC-1633','SCC-1634','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
+// Con más de 1 desarrollador, orden en que se toman los tickets: Gerson (Dev 1) terminó la etapa 3 y desde el 7 dic hace la etapa 8;
+// Jhonatan (Dev 2) sigue con la etapa 5. Las etapas 6 y 7 las toma el primero que se libere. Después siguen la etapa 9, el conector y la fase 2.
+const ORDER=['SCC-1629','SCC-1630','SCC-1631','SCC-1636','SCC-1637','SCC-1635','SCC-1638','SCC-1634','SCC-1632','SCC-1633','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
 // Con más de 1 desarrollador, las etapas que dependen de una etapa base (la 3) se desarrollan en paralelo con ella:
 // la dependencia no frena el inicio del ticket, pero el hito de la etapa sigue esperando que termine la etapa base.
 const BASE=new Set(T.filter(t=>STAGES.some(s=>s.base&&s.id===t.st)).map(t=>t.k));
@@ -323,7 +323,7 @@ function schedule(devs,offsets=[]){
     const earliest=Math.max(gate,...deps.map(d=>end[d]??0));
     if(t.listo){start[t.k]=end[t.k]=0;continue} // ya desarrollado: no ocupa al desarrollador ni frena a otros
     if(!work(t)){start[t.k]=end[t.k]=earliest;continue}
-    const lock=delivery.includes(t.st)?owner[t.st]:undefined;
+    const lock=t.by&&t.by<=devs?t.by-1:delivery.includes(t.st)?owner[t.st]:undefined;
     let best=0,bs=Infinity;
     free.forEach((f,i)=>{if(lock!==undefined&&lock!==i)return;const s=Math.max(f,earliest);if(s<bs){bs=s;best=i}});
     if(delivery.includes(t.st))owner[t.st]=best;
@@ -340,7 +340,7 @@ function schedule(devs,offsets=[]){
 
 function render(){
   const devs=+document.getElementById('devs').value;
-  const startDate=document.getElementById('start').value||'2026-12-01';
+  const startDate=document.getElementById('start').value||'2026-12-07';
   // fecha en que se suma cada desarrollador adicional (nunca antes del inicio del plan)
   const offsets=[0];
   for(const n of [2]){
@@ -364,7 +364,7 @@ function render(){
   const m1=dayOf(s.ms.e1),m9=dayOf(s.ms.e9);
   const stageDone=id=>T.filter(t=>t.st===id).every(t=>t.done);
   const stageBuilt=id=>T.filter(t=>t.st===id).every(t=>t.done||t.listo);
-  const devEndU=t=>t.listo?HPD*(workDaysBetween(startDate,t.listo)+1):s.end[t.k];
+  const devEndU=t=>t.listo?(t.listo<startDate?0:HPD*(workDaysBetween(startDate,t.listo)+1)):s.end[t.k];
   document.getElementById('k-ms1').textContent=stageDone('e1')?'Terminada':fmt(m1);
   document.getElementById('k-ms').textContent=fmt(m9);
   const span=totalDays*HPD+HPD;
@@ -391,7 +391,7 @@ function render(){
     // espera: la etapa termina su desarrollo antes de su hito porque falta alguna etapa que necesita
     const tb=ts.filter(t=>work(t)||t.listo);
     const devEnd=tb.length?Math.max(...tb.map(devEndU)):0;
-    const waitTo=!stg.plain&&tb.length&&s.ms[stg.id]>devEnd?s.ms[stg.id]:0;
+    const waitTo=!stg.plain&&tb.length&&s.ms[stg.id]>Math.max(devEnd,1)?s.ms[stg.id]:0;
     const drivers=waitTo?stg.need.filter(id=>T.filter(t=>t.st===id).some(t=>s.end[t.k]===waitTo)):[];
     const waitShort=drivers.length?`etapa${drivers.length>1?'s':''} ${stageNums(drivers)}`:'liberación';
     const waitWhy=drivers.length?`Se libera cuando cierra la${drivers.length>1?'s':''} etapa${drivers.length>1?'s':''} ${stageNums(drivers)}${drivers.includes('e3')?', porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa':''}.`:'';
@@ -405,10 +405,10 @@ function render(){
       if(!work(t)){
         const at=s.ms[stg.id];
         if(t.listo){
-          const uL=devEndU(t),dL=dayOf(uL);
+          const uL=devEndU(t),dL=uL?dayOf(uL):new Date(t.listo+'T12:00:00');
           const lTip=`<b>${t.k} · desarrollo terminado, por liberar</b><br>Desarrollo terminado: ${longDay(dL)}<br>Se libera para pruebas: <b>${longDay(dayOf(waitTo||s.ms[stg.id]))}</b><br>${waitWhy}`.replace(/"/g,'&quot;');
           h+=`<div class="g-label" tabindex="0" data-tip="${ltip}">${head}<span class="meta">${t.sp} SP · terminado el ${fmt(dL)}, no suma tiempo</span></div>`;
-          h+=`<div class="g-track">${gridlines(span,days)}<div class="done-mark" style="left:${pct(uL)}%;background:var(--d${t.by||1})" tabindex="0" data-tip="${lTip}">✓</div>${waitTo>uL?`<div class="wait" tabindex="0" data-tip="${lTip}" style="left:${pct(uL)}%;width:${pct(waitTo-uL)}%">terminado · espera ${waitShort}</div>`:''}</div>`;
+          h+=`<div class="g-track">${gridlines(span,days)}<div class="done-mark" style="left:${pct(uL)}%;background:var(--d${t.by||1})${uL?'':';transform:none;border-radius:5px'}" tabindex="0" data-tip="${lTip}">✓</div>${waitTo>uL?`<div class="wait" tabindex="0" data-tip="${lTip}" style="left:${pct(uL)}%;width:${pct(waitTo-uL)}%">terminado · espera ${waitShort}</div>`:''}</div>`;
           continue;
         }
         h+=`<div class="g-label" tabindex="0" data-tip="${ltip}">${head}<span class="meta">${t.done?t.sp+' SP · terminado, no suma tiempo':'No suma al total hasta estimarse'}</span></div>`;
@@ -433,7 +433,7 @@ function render(){
     }else if(!stg.plain){
       const u=s.ms[stg.id],d=dayOf(u);
       const msName=`Liberación de etapa ${stg.n} · ${stg.name}`;
-      const waitTxt=waitTo?`<br>Desarrollo terminado: ${longDay(dayOf(devEnd))}. ${waitWhy}`:'';
+      const waitTxt=waitTo?`<br>Desarrollo terminado: ${longDay(dayOf(devEnd))}. ${waitWhy}`:devEnd===0&&tb.length?'<br>Desarrollo terminado antes del inicio del plan.':'';
       const msTip=`<b>Hito · ${msName}</b><br>El equipo headless puede probar: ${stg.what.charAt(0).toLowerCase()+stg.what.slice(1)}.<br>Endpoints: ${stg.ep}<br>Fecha de liberación: <b>${longDay(d)}, ${endTxt(u)}</b>${stg.need.length?'<br>Incluye terminadas las etapas '+stageNums(stg.need):''}${waitTxt}`;
       const right=pct(u)>60;
       h+=`<div class="g-label ms-label"><span class="k">HITO · liberación para pruebas (headless)</span><span class="n" title="${msName}">${msName}</span><span class="meta">${waitTo?`Liberación ${fmt(d)} · desarrollo terminado ${fmt(dayOf(devEnd))} · espera ${waitShort}`:longDay(d)}</span></div>`;
