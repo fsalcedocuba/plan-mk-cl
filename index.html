@@ -201,8 +201,8 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Un hito es la liberación de la etapa para que el equipo headless la pruebe. Se cumple cuando terminan los tickets de su etapa y los de las etapas que necesita: las etapas 4, 5 y 8 necesitan la 3; las etapas 6, 7 y 9 necesitan la 3 y la 5.</li>
         <li>Las etapas 4 a 8 se pueden desarrollar en paralelo con la 3, pero no se liberan para pruebas hasta que la 3 termine, porque hay que volver a probar SCC-1630 (precio del seller en el carrito) con la etapa 3 completa. En la carta Gantt, ese tiempo se ve como un tramo rayado entre el fin del desarrollo y el hito.</li>
         <li>Cada etapa la hace un solo desarrollador, porque sus tickets dependen entre sí: los 5 tickets de la etapa 3 y los 4 de la etapa 9 no se reparten entre dos personas.</li>
-        <li>Las etapas 1 a 6 están terminadas: Gerson hizo las etapas 1, 2 y 3, y Jhonatan las etapas 4, 5 y 6. Al 7 de diciembre, Jhonatan está con la etapa 7 y Gerson con la etapa 8. La etapa 9 todavía no empieza.</li>
-        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Jhonatan hace la etapa 7 y Gerson la etapa 8. La etapa 9 la toma el primer desarrollador que queda libre. La fase 2 empieza cuando terminan las etapas de entrega.</li>
+        <li>Las etapas 1 a 6 están terminadas: Gerson hizo las etapas 1, 2 y 3, y Jhonatan las etapas 4, 5 y 6. Al 7 de diciembre, Jhonatan está con la etapa 7 y Gerson con la etapa 8. La etapa 9 todavía no empieza: la toma Gerson apenas termina la etapa 8.</li>
+        <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Jhonatan hace la etapa 7 y Gerson las etapas 8 y 9, una después de la otra; Jhonatan, al terminar la 7, sigue con los tickets del conector. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas) y los tickets de las etapas 1 a 6.</li>
       </ul>
@@ -244,10 +244,10 @@ const T=[
  {k:'SCC-1632',c:'SF-07d',n:'Quitar un producto del carrito',sp:1,st:'e6',kind:'dev',deps:['SCC-1630','SCC-1631','SCC-1638'],done:true,by:2},
  {k:'SCC-1633',c:'SF-07e',n:'Cargar la dirección de envío',sp:1,st:'e7',kind:'dev',deps:['SCC-1638'],by:2},
  {k:'SCC-1634',c:'SF-07f',n:'Actualizar los precios del carrito',sp:2,st:'e8',kind:'dev',deps:['SCC-1630','SCC-1631'],by:1},
- {k:'SCC-1639',c:'SF-07k',n:'Validar el pedido antes de crearlo',sp:2,st:'e9',kind:'dev',deps:['SCC-1638']},
- {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639']},
- {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[]},
- {k:'SCC-1598',c:'SF-19',n:'Completar los pasos del conector que usa el pedido (ticket A del documento)',sp:3,st:'e9',kind:'dev',deps:[]},
+ {k:'SCC-1639',c:'SF-07k',n:'Validar el pedido antes de crearlo',sp:2,st:'e9',kind:'dev',deps:['SCC-1638'],by:1},
+ {k:'SCC-1640',c:'SF-07l',n:'Enviar el pedido a Mirakl',sp:1,st:'e9',kind:'dev',deps:['SCC-1639'],by:1},
+ {k:'SCC-1645',c:'SF-19i',n:'Impuestos de los productos de sellers con la lógica del conector',sp:2,st:'e9',kind:'dev',deps:[],by:1},
+ {k:'SCC-1598',c:'SF-19',n:'Completar los pasos del conector que usa el pedido (ticket A del documento)',sp:3,st:'e9',kind:'dev',deps:[],by:1},
  {k:'SCC-1650',c:'SF-24b',n:'Exportar al OMS solo productos de Cruz Verde, con totales y despacho ajustados (exportOrders-Chile)',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1663',c:'SF-32',n:'Excluir los productos de sellers del Free Shipping y de las promociones de envío de Cruz Verde',sp:3,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[]},
@@ -306,7 +306,7 @@ const endTxt=u=>u%HPD?`con ${u%HPD} de ${HPD} h efectivas del día`:'al final de
 const stageNums=need=>need.map(x=>x.slice(1)).join(' y ');
 
 // Con más de 1 desarrollador, orden en que se toman los tickets: las etapas 1 a 6 están terminadas.
-// Jhonatan (Dev 2) hace la etapa 7 y Gerson (Dev 1) la etapa 8. La etapa 9 la toma el primero que queda libre; después siguen el conector y la fase 2.
+// Jhonatan (Dev 2) hace la etapa 7 y Gerson (Dev 1) la etapa 8. Gerson sigue con la etapa 9 apenas termina la 8; después siguen el conector y la fase 2.
 const ORDER=['SCC-1633','SCC-1634','SCC-1639','SCC-1640','SCC-1645','SCC-1598','SCC-1650','SCC-1663','SCC-1591','SCC-1586','SCC-1618','SCC-1623','SCC-1619','SCC-1620','SCC-1624','SCC-1622'];
 // Con más de 1 desarrollador, las etapas que dependen de una etapa base (la 3) se desarrollan en paralelo con ella:
 // la dependencia no frena el inicio del ticket, pero el hito de la etapa sigue esperando que termine la etapa base.
