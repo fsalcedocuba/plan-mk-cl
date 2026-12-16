@@ -229,6 +229,7 @@ const STAGES=[
  {id:'e8',n:8,name:'Actualizar precios del carrito',what:'Refrescar precios y envío de los sellers en un carrito existente',ep:'PATCH /baskets/{id} (con c_updatePrices)',need:['e3']},
  {id:'e9',n:9,name:'Pedido',what:'Confirmar la compra de un carrito con productos de sellers y enviar el pedido a Mirakl',ep:'POST /orders (antes y después de crear el pedido)',need:['e3','e5']},
  {id:'cx',name:'Conector · tickets fuera de las etapas de entrega',plain:true},
+ {id:'cr',name:'Correcciones Regresión Development v22.7',plain:true},
  {id:'f2',name:'Fase 2',plain:true}
 ];
 const T=[
@@ -252,6 +253,7 @@ const T=[
  {k:'SCC-1663',c:'SF-32',n:'Excluir los productos de sellers del Free Shipping y de las promociones de envío de Cruz Verde',sp:3,st:'cx',kind:'core',deps:[],done:true,by:1},
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[],by:1},
  {k:'SCC-1586',c:'SF-22',n:'Correo de confirmación y feed de pedidos a Marketing Cloud compatibles con 22.7',sp:4,st:'cx',kind:'core',deps:[]},
+ {k:'SCC-1661',n:'Fybeca: corregir getOrderExportXML(null, null), que rompe el place order en compatibilidad 22.7',st:'cr',kind:'core',deps:[],done:true,by:2},
  {k:'SCC-1618',c:'PT-10',n:'Configuración de masterCatalog_Chile_MKP por categoría',sp:2,st:'f2',kind:'maybe',nat:'conf',deps:[]},
  {k:'SCC-1619',c:'SF-28b',n:'Códigos de productos de sellers y bajas acotadas',sp:1,st:'f2',kind:'maybe',nat:'conf',deps:['SCC-1618']},
  {k:'SCC-1620',c:'SF-15',n:'Datos de categoría y producto que se envían a Mirakl',sp:3,st:'f2',kind:'maybe',nat:'def',deps:['SCC-1618']},
@@ -261,6 +263,7 @@ const T=[
 ];
 // Qué hace cada ticket (sección «Detalle por etapa» del documento de etapas, Confluence ECOMS)
 const DESC={
+ 'SCC-1661':'Con el sitio de Fybeca en compatibilidad 22.7, el place order fallaba con «No encryption algorithm provided» porque el XML de la orden se pedía con getOrderExportXML(null, null). Con el ticket, la orden se crea con todos los medios de pago y el XML exportado mantiene la misma estructura.',
  'SCC-1675':'Hoy a Mirakl llega el país (CL) como zona de envío y no devuelve los despachos de los sellers, porque en Mirakl hay una zona por región. Con el ticket, la región de la dirección se homologa al código de zona de Mirakl con una preferencia del sitio, y si la región no está configurada se usa el país y queda un aviso en el log. El front no cambia.',
  'SCC-1650':'Hoy el job exportOrders-Chile manda al OMS el pedido completo. Con el ticket, el XML lleva solo los productos y el despacho de Cruz Verde, con sus totales; los pedidos solo de sellers no se exportan. El pedido en SFCC no cambia.',
  'SCC-1663':'Hoy los productos de sellers suman para el despacho gratis y las promociones de envío de Cruz Verde. Con el ticket, esos beneficios se calculan solo con los productos de Cruz Verde y el envío de cada seller se cobra completo. Pendiente de confirmar por FEMSA (LO-02).',
@@ -285,7 +288,7 @@ const DEVN=['Gerson','Jhonatan'];
 const GERSON={date:'2026-12-15',h:0}; // Gerson terminó la etapa 9 y SCC-1663: queda libre desde el martes 15 dic
 const INPROG=new Set([]); // etapas en proceso // nombre de cada desarrollador (Dev 1, Dev 2)
 const NAT={dev:'Desarrollo',conf:'Configuración',def:'Definición'};
-const DONE=['SCC-1584 SF-01','SCC-1587 SF-03','SCC-1592 PT-03a','SCC-1597 SF-07','SCC-1643 base del cartucho app_chile_marketplace','SCC-1641 SF-07m (etapa 1)','SCC-1642 SF-07n (etapa 2)','SCC-1629 SF-07a, SCC-1630 SF-07b, SCC-1631 SF-07c, SCC-1636 SF-07h y SCC-1637 SF-07i (etapa 3)','SCC-1635 SF-07g (etapa 4)','SCC-1638 SF-07j (etapa 5)','SCC-1632 SF-07d (etapa 6)','SCC-1633 SF-07e (etapa 7)','SCC-1634 SF-07f (etapa 8)','SCC-1598 SF-19, SCC-1639 SF-07k, SCC-1640 SF-07l y SCC-1645 SF-19i (etapa 9)','SCC-1675 y SCC-1663 SF-32 (conector)'];
+const DONE=['SCC-1584 SF-01','SCC-1587 SF-03','SCC-1592 PT-03a','SCC-1597 SF-07','SCC-1643 base del cartucho app_chile_marketplace','SCC-1641 SF-07m (etapa 1)','SCC-1642 SF-07n (etapa 2)','SCC-1629 SF-07a, SCC-1630 SF-07b, SCC-1631 SF-07c, SCC-1636 SF-07h y SCC-1637 SF-07i (etapa 3)','SCC-1635 SF-07g (etapa 4)','SCC-1638 SF-07j (etapa 5)','SCC-1632 SF-07d (etapa 6)','SCC-1633 SF-07e (etapa 7)','SCC-1634 SF-07f (etapa 8)','SCC-1598 SF-19, SCC-1639 SF-07k, SCC-1640 SF-07l y SCC-1645 SF-19i (etapa 9)','SCC-1675 y SCC-1663 SF-32 (conector)','SCC-1661 (corrección de la regresión de Development v22.7)'];
 const HOLI=new Set(['2026-12-08','2026-12-09','2026-12-25','2027-01-01','2027-05-01','2027-05-21']);
 const MON=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
 
