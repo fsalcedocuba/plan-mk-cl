@@ -205,6 +205,7 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson y Jhonatan reparten los tickets del conector que quedan. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>Los spikes del conector están en curso: SCC-1684 (Gerson, 3 SP) empezó el viernes 18 de diciembre a mediodía y termina el lunes 21; SCC-1683 (Jhonatan) no suma tiempo hasta que se estime.</li>
+        <li>SCC-1690 (envío de pedidos a Mirakl sin espera por fraude ni pago) está abierto, sin desarrollador asignado, y no suma tiempo hasta que se estime.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), los tickets de las etapas 1 a 9, SCC-1675, SCC-1663, SCC-1650 y SCC-1591 del conector y SCC-1623 de la fase 2.</li>
       </ul>
     </div>
@@ -255,6 +256,7 @@ const T=[
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[],done:true,by:1},
  {k:'SCC-1683',n:'Convivencia de retiro en tienda (1P) y despacho a domicilio (3P) en un mismo carrito (spike)',st:'cx',kind:'core',deps:[],prog:true,by:2},
  {k:'SCC-1684',n:'Llevar el costo de despacho 3P de Mirakl a los campos nativos de envío en SFCC (spike)',sp:3,st:'cx',kind:'core',deps:[],prog:true,by:1,fixed:{from:'2026-12-18',h:3.5,to:'2026-12-21'}},
+ {k:'SCC-1690',n:'Enviar los pedidos a Mirakl (OR01) sin espera por fraude ni por confirmación de pago',st:'cx',kind:'core',deps:[]},
  {k:'SCC-1586',c:'SF-22',n:'Correo de confirmación y feed de pedidos a Marketing Cloud compatibles con 22.7',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1661',n:'Fybeca: corregir getOrderExportXML(null, null), que rompe el place order en compatibilidad 22.7',st:'cr',kind:'core',deps:[],done:true,by:2},
  {k:'SCC-1618',c:'PT-10',n:'Configuración de masterCatalog_Chile_MKP por categoría',sp:2,st:'f2',kind:'maybe',nat:'conf',deps:[]},
@@ -268,6 +270,7 @@ const T=[
 const DESC={
  'SCC-1683':'Hoy los productos de Cruz Verde y de sellers quedan en un solo envío: si el cliente elige retiro en tienda, el producto de seller queda asociado a la tienda y Mirakl cotiza con esa dirección. El spike define cómo separar el carrito (retiro o despacho para Cruz Verde, solo despacho a una misma dirección para los sellers), qué servicios usa el front headless y entrega una colección Postman con el flujo completo.',
  'SCC-1684':'Hoy el costo de despacho de los sellers queda en campos custom y no entra al cálculo de SFCC, por lo que el pago se crea por menos que el total del pedido. El spike propone cómo llevar ese costo y la promesa de entrega a los campos nativos de envío, con su impacto en promociones, varios sellers por pedido, front headless y exportación al OMS.',
+ 'SCC-1690':'Hoy los pedidos con productos de sellers llegan a Mirakl pendientes de verificación de fraude y con el flujo de pago PAY_ON_ACCEPTANCE, que espera la confirmación de débito. Con el ticket, se envían con scored en true y payment_workflow NO_CUSTOMER_PAYMENT_CONFIRMATION, para que avancen al seller sin esas esperas. Los pedidos solo de Cruz Verde no cambian.',
  'SCC-1661':'Con el sitio de Fybeca en compatibilidad 22.7, el place order fallaba con «No encryption algorithm provided» porque el XML de la orden se pedía con getOrderExportXML(null, null). Con el ticket, la orden se crea con todos los medios de pago y el XML exportado mantiene la misma estructura.',
  'SCC-1675':'Hoy a Mirakl llega el país (CL) como zona de envío y no devuelve los despachos de los sellers, porque en Mirakl hay una zona por región. Con el ticket, la región de la dirección se homologa al código de zona de Mirakl con una preferencia del sitio, y si la región no está configurada se usa el país y queda un aviso en el log. El front no cambia.',
  'SCC-1650':'Hoy el job exportOrders-Chile manda al OMS el pedido completo. Con el ticket, el XML lleva solo los productos y el despacho de Cruz Verde, con sus totales; los pedidos solo de sellers no se exportan. El pedido en SFCC no cambia.',
@@ -308,7 +311,7 @@ function holiTxt(hs){const m=MON[hs[hs.length-1].getMonth()];const n=hs.map(d=>d
 const WD=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
 const MONL=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
 function longDay(d){return WD[d.getDay()]+' '+d.getDate()+' de '+MONL[d.getMonth()]+' de '+d.getFullYear()}
-const work=t=>t.done||t.listo||t.cond?0:t.sp;
+const work=t=>t.done||t.listo||t.cond?0:t.sp||0;
 const HPD=7; // horas efectivas de desarrollo por día (jornada de 8 h menos 1 h de reuniones y validaciones)
 const HSP=4; // horas por story point
 const startTxt=u=>u%HPD?`tras ${u%HPD} h del día en el ticket anterior`:'al comienzo del día';
@@ -421,7 +424,7 @@ function render(){
     h+=`<div class="g-stage${own?' d'+own:''}"><strong>${title}</strong>${ownTxt}${progTxt}<span>${!stg.plain&&!stageDone(stg.id)&&stageBuilt(stg.id)?`Desarrollo terminado · se libera el ${fmt(dayOf(s.ms[stg.id]))}`:`${spS} SP · ${spS*4} h${range}`}${needTxt}${mix}</span>${stg.ep?`<span class="mono">${stg.ep}</span>`:''}</div>`;
     for(const t of ts){
       const nat=t.nat?`<span class="tag nat-${t.nat}">${NAT[t.nat]}</span>`:'';
-      const tag=nat+(t.done?'<span class="tag done">terminado</span>':t.listo?'<span class="tag listo">desarrollo terminado · por liberar</span>':t.cond?'<span class="tag cond">por estimar</span>':t.prog?`<span class="tag prog">en curso${work(t)?'':' · por estimar'}</span>`:t.kind==='maybe'?'<span class="tag maybe">puede pasar a desarrollo</span>':'');
+      const tag=nat+(t.done?'<span class="tag done">terminado</span>':t.listo?'<span class="tag listo">desarrollo terminado · por liberar</span>':t.cond?'<span class="tag cond">por estimar</span>':t.prog?`<span class="tag prog">en curso${work(t)?'':' · por estimar'}</span>`:!work(t)?'<span class="tag cond">por estimar</span>':t.kind==='maybe'?'<span class="tag maybe">puede pasar a desarrollo</span>':'');
       const head=`<span class="k">${t.k}${t.c?' · '+t.c:''}${work(t)?' · '+DEVN[t.dev-1]:t.by?' · '+DEVN[t.by-1]:''}${tag}</span><span class="n">${t.n}</span>`;
       const dsc=DESC[t.k]?`<span class="desc">${DESC[t.k]}</span>`:'';
       const ltip=`<b>${t.k} · ${t.n}</b>${dsc||'<br>'}${stg.ep&&!stg.plain?'Endpoint de la etapa: '+stg.ep:''}`.replace(/"/g,'&quot;');
