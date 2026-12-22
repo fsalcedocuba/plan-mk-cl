@@ -206,7 +206,7 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>De los spikes del conector, Jhonatan terminó SCC-1683 (3 SP). SCC-1684 (Gerson, 3 SP) empezó el viernes 18 de diciembre a mediodía y termina el lunes 21.</li>
         <li>SCC-1690 (envío de pedidos a Mirakl sin espera por fraude ni pago) está abierto, asignado a Gerson, y no suma tiempo hasta que se estime.</li>
-        <li>SCC-1691 (carrito mixto en dos envíos, 5 SP) implementa la opción A del spike SCC-1683. Está abierto y sin desarrollador asignado en Jira: con 2 desarrolladores, el plan lo da al primero que se libera (Gerson), antes de la fase 2.</li>
+        <li>SCC-1691 (carrito mixto en dos envíos, 5 SP) implementa la opción A del spike SCC-1683. Está abierto, asignado a Jhonatan, que lo toma después de SCC-1586.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), los tickets de las etapas 1 a 9, SCC-1675, SCC-1663, SCC-1650, SCC-1591 y SCC-1683 del conector y SCC-1623 de la fase 2.</li>
       </ul>
     </div>
@@ -258,7 +258,7 @@ const T=[
  {k:'SCC-1683',n:'Convivencia de retiro en tienda (1P) y despacho a domicilio (3P) en un mismo carrito (spike)',sp:3,st:'cx',kind:'core',deps:[],done:true,by:2},
  {k:'SCC-1684',n:'Llevar el costo de despacho 3P de Mirakl a los campos nativos de envío en SFCC (spike)',sp:3,st:'cx',kind:'core',deps:[],prog:true,by:1,fixed:{from:'2026-12-18',h:3.5,to:'2026-12-21'}},
  {k:'SCC-1690',n:'Enviar los pedidos a Mirakl (OR01) sin espera por fraude ni por confirmación de pago',st:'cx',kind:'core',deps:[],by:1},
- {k:'SCC-1691',n:'Separar el carrito mixto en dos envíos: retiro o despacho de Cruz Verde (1P) y despacho de sellers (3P)',sp:5,st:'cx',kind:'core',deps:['SCC-1683']},
+ {k:'SCC-1691',n:'Separar el carrito mixto en dos envíos: retiro o despacho de Cruz Verde (1P) y despacho de sellers (3P)',sp:5,st:'cx',kind:'core',deps:['SCC-1683'],by:2},
  {k:'SCC-1586',c:'SF-22',n:'Correo de confirmación y feed de pedidos a Marketing Cloud compatibles con 22.7',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1661',n:'Fybeca: corregir getOrderExportXML(null, null), que rompe el place order en compatibilidad 22.7',st:'cr',kind:'core',deps:[],done:true,by:2},
  {k:'SCC-1618',c:'PT-10',n:'Configuración de masterCatalog_Chile_MKP por categoría',sp:2,st:'f2',kind:'maybe',nat:'conf',deps:[]},
