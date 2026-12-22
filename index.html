@@ -205,7 +205,7 @@ footer{font-size:12.5px;color:var(--muted)}
         <li>Con 1 desarrollador los tickets se toman en el orden de las etapas. Con 2, Gerson y Jhonatan reparten los tickets del conector que quedan. La fase 2 empieza cuando terminan las etapas de entrega.</li>
         <li>Cada desarrollador adicional empieza en la fecha en que se suma. Desde ese día toma el siguiente ticket pendiente que ya se pueda empezar.</li>
         <li>Los spikes del conector están en curso: SCC-1684 (Gerson, 3 SP) empezó el viernes 18 de diciembre a mediodía y termina el lunes 21; SCC-1683 (Jhonatan) no suma tiempo hasta que se estime.</li>
-        <li>SCC-1690 (envío de pedidos a Mirakl sin espera por fraude ni pago) está abierto, sin desarrollador asignado, y no suma tiempo hasta que se estime.</li>
+        <li>SCC-1690 (envío de pedidos a Mirakl sin espera por fraude ni pago) está abierto, asignado a Gerson, y no suma tiempo hasta que se estime.</li>
         <li>Terminados (no suman tiempo): SCC-1643 (base del cartucho, común a todas las etapas), los tickets de las etapas 1 a 9, SCC-1675, SCC-1663, SCC-1650 y SCC-1591 del conector y SCC-1623 de la fase 2.</li>
       </ul>
     </div>
@@ -256,7 +256,7 @@ const T=[
  {k:'SCC-1591',c:'SF-20',n:'Credencial propia del conector con permisos mínimos por ambiente',sp:2,st:'cx',kind:'core',deps:[],done:true,by:1},
  {k:'SCC-1683',n:'Convivencia de retiro en tienda (1P) y despacho a domicilio (3P) en un mismo carrito (spike)',st:'cx',kind:'core',deps:[],prog:true,by:2},
  {k:'SCC-1684',n:'Llevar el costo de despacho 3P de Mirakl a los campos nativos de envío en SFCC (spike)',sp:3,st:'cx',kind:'core',deps:[],prog:true,by:1,fixed:{from:'2026-12-18',h:3.5,to:'2026-12-21'}},
- {k:'SCC-1690',n:'Enviar los pedidos a Mirakl (OR01) sin espera por fraude ni por confirmación de pago',st:'cx',kind:'core',deps:[]},
+ {k:'SCC-1690',n:'Enviar los pedidos a Mirakl (OR01) sin espera por fraude ni por confirmación de pago',st:'cx',kind:'core',deps:[],by:1},
  {k:'SCC-1586',c:'SF-22',n:'Correo de confirmación y feed de pedidos a Marketing Cloud compatibles con 22.7',sp:4,st:'cx',kind:'core',deps:[]},
  {k:'SCC-1661',n:'Fybeca: corregir getOrderExportXML(null, null), que rompe el place order en compatibilidad 22.7',st:'cr',kind:'core',deps:[],done:true,by:2},
  {k:'SCC-1618',c:'PT-10',n:'Configuración de masterCatalog_Chile_MKP por categoría',sp:2,st:'f2',kind:'maybe',nat:'conf',deps:[]},
